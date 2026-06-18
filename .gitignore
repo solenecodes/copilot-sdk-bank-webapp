@@ -1,0 +1,13 @@
+.next
+node_modules
+coverage
+.env
+*.tsbuildinfo
+qa-*.png
+tmp-*.png
+.next-dev*.log
+.next-dev*.err.log
+.copilot/tmp
+.copilot/dev-server.log
+.copilot/dev-server.err.log
+prisma/dev.db
