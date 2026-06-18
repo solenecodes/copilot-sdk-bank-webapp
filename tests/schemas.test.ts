@@ -3,7 +3,7 @@ import { copilotRequestSchema, loginSchema } from "@/lib/schemas";
 
 describe("zod schemas", () => {
   it("accepts the seeded login shape", () => {
-    expect(loginSchema.safeParse({ email: "pm@pulse.test", password: "password123" }).success).toBe(true);
+    expect(loginSchema.safeParse({ email: "pm@quorix.test", password: "password123" }).success).toBe(true);
   });
 
   it("rejects weak login payloads", () => {

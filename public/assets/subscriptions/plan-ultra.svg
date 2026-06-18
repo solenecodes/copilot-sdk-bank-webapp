@@ -1,0 +1,23 @@
+<svg width="900" height="640" viewBox="0 0 900 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="18" y="28" width="864" height="584" rx="46" fill="url(#bg)"/>
+  <rect x="30" y="40" width="840" height="560" rx="38" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+  <path d="M42 86C232 18 440 24 622 106C714 146 796 132 858 100V330H42V86Z" fill="rgba(255,255,255,0.12)"/>
+  <path d="M54 492C226 452 328 422 448 420C570 418 692 488 858 452V586H54V492Z" fill="rgba(0,0,0,0.18)"/>
+  <path d="M208 208C248 180 300 176 350 206C386 228 402 260 396 300C390 344 352 366 304 362C252 358 202 324 194 280C190 252 196 228 208 208Z" fill="rgba(35,20,82,0.28)"/>
+  <path d="M450 188C520 152 628 152 710 210C758 246 768 308 734 344C698 382 626 398 534 390C446 382 374 348 368 296C362 244 392 214 450 188Z" fill="rgba(35,20,82,0.24)"/>
+  <rect x="102" y="252" width="120" height="92" rx="14" fill="url(#chip)"/>
+  <path d="M102 286H222M102 318H222M142 252V344M182 252V344" stroke="#887573" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <text x="546" y="166" fill="#F5F3FF" font-size="68" font-family="Arial, Helvetica, sans-serif" font-weight="700">VERTEX</text>
+  <text x="104" y="466" fill="#F5F3FF" font-size="56" font-family="monospace" letter-spacing="4">9180 6732 2840 7719</text>
+  <text x="106" y="528" fill="rgba(255,255,255,0.86)" font-size="30" font-family="Arial, Helvetica, sans-serif">QUORIX CARD</text>
+  <defs>
+    <linearGradient id="bg" x1="42" y1="42" x2="858" y2="586" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#312E81"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="102" y1="252" x2="222" y2="344" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F5F5"/>
+      <stop offset="1" stop-color="#D1D5DB"/>
+    </linearGradient>
+  </defs>
+</svg>

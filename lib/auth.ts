@@ -13,7 +13,7 @@ function hashToken(token: string) {
 
 function resolveUserRole(user: { email: string; role?: string | null }) {
   if (user.role) return user.role;
-  return user.email === "pm@pulse.test" ? "product_manager" : "client";
+  return user.email === "pm@quorix.test" ? "product_manager" : "client";
 }
 
 export async function login(input: LoginInput) {

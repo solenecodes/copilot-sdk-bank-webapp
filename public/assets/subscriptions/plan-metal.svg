@@ -1,0 +1,23 @@
+<svg width="900" height="640" viewBox="0 0 900 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="18" y="28" width="864" height="584" rx="46" fill="url(#bg)"/>
+  <rect x="30" y="40" width="840" height="560" rx="38" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+  <path d="M42 82C224 30 422 22 612 102C708 144 792 130 858 98V326H42V82Z" fill="rgba(255,255,255,0.1)"/>
+  <path d="M52 492C220 452 326 422 440 422C562 422 684 486 858 448V586H52V492Z" fill="rgba(0,0,0,0.16)"/>
+  <path d="M206 208C248 180 300 176 350 206C386 226 402 258 396 296C390 342 352 364 306 360C256 356 206 322 198 278C194 252 196 230 206 208Z" fill="rgba(44,49,58,0.3)"/>
+  <path d="M446 188C516 154 622 154 700 208C752 244 762 304 730 340C696 380 624 398 534 388C450 380 378 344 372 294C366 246 394 216 446 188Z" fill="rgba(44,49,58,0.24)"/>
+  <rect x="102" y="252" width="120" height="92" rx="14" fill="url(#chip)"/>
+  <path d="M102 286H222M102 318H222M142 252V344M182 252V344" stroke="#887573" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <text x="548" y="166" fill="#F9FAFB" font-size="68" font-family="Arial, Helvetica, sans-serif" font-weight="700">FORTIS</text>
+  <text x="104" y="466" fill="#F3F4F6" font-size="56" font-family="monospace" letter-spacing="4">7294 3360 5142 9981</text>
+  <text x="106" y="528" fill="rgba(255,255,255,0.86)" font-size="30" font-family="Arial, Helvetica, sans-serif">QUORIX CARD</text>
+  <defs>
+    <linearGradient id="bg" x1="42" y1="42" x2="858" y2="586" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6B7280"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="102" y1="252" x2="222" y2="344" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F5F5"/>
+      <stop offset="1" stop-color="#D1D5DB"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { CreditCard, LogOut, Minus, Paperclip, Pause, Pencil, Play, Plus, RotateCcw, Search, ShoppingBag, Sparkles, Trash2, User, X } from "lucide-react";
+import { CreditCard, LogOut, Minus, Paperclip, Pause, Pencil, Play, Plus, RotateCcw, Search, Sparkles, Trash2, User, X } from "lucide-react";
 import { ClipboardEvent, FormEvent, PointerEvent, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { getProductPricing, type ProductCategory, type PulseProduct } from "@/lib/products";
 
@@ -57,29 +57,29 @@ type CopilotHistoryItem = {
 
 const categoryDetails: Record<ProductCategory, { title: string; summary: string }> = {
   core: {
-    title: "Core Line",
-    summary: "Daily energy built around bright fruit, clean caffeine, and a crisp training finish."
+    title: "Everyday plans",
+    summary: "Clear monthly subscriptions for daily banking, budgeting, and payments."
   },
   zero: {
-    title: "Zero Sugar",
-    summary: "Sharper zero-sugar cans for a lighter profile without losing the cold Pulse snap."
+    title: "Travel plans",
+    summary: "Travel-focused subscriptions with stronger limits and global usage perks."
   },
   recovery: {
-    title: "Recovery",
-    summary: "Mineral energy for training, work, and travel resets."
+    title: "Protection plans",
+    summary: "Extra protection, insurance coverage, and high-limit usage for active clients."
   },
   limited: {
-    title: "Limited Drops",
-    summary: "Small-run flavors with deeper night profiles and seasonal accents."
+    title: "Elite plans",
+    summary: "Top-tier subscriptions for premium support, concierge perks, and highest limits."
   }
 };
 
-const heroSlides = ["/assets/hero-desert-pulse.png", "/assets/hero-mountain-pulse.png"];
+const heroSlides = ["/assets/hero-people-1.jpg", "/assets/hero-people-2.jpg"];
 const copilotThinkingWords = ["thinking", "typing", "planning", "creating", "checking", "coding", "reviewing", "saving", "polishing"];
 
 function copilotTitle(prompt: string) {
   const cleaned = prompt.trim().replace(/\s+/g, " ");
-  if (!cleaned) return "New storefront request";
+  if (!cleaned) return "New banking request";
 
   return cleaned.length > 58 ? `${cleaned.slice(0, 55)}...` : cleaned;
 }
@@ -113,7 +113,7 @@ function copilotSummary(result: CopilotResult) {
     );
   }
 
-  return parts.length ? parts.slice(0, 6) : ["Copilot applied the requested storefront change."];
+  return parts.length ? parts.slice(0, 6) : ["Copilot applied the requested banking change."];
 }
 
 function cleanCopilotPrompt(prompt: string) {
@@ -133,7 +133,7 @@ function sentenceCase(text: string) {
 
 function copilotHistorySummary(item: CopilotHistoryItem) {
   const request = cleanCopilotPrompt(item.prompt);
-  const lines = request ? [`User asked to ${sentenceCase(request)}.`] : ["User asked for a storefront change."];
+  const lines = request ? [`User asked to ${sentenceCase(request)}.`] : ["User asked for a banking experience change."];
 
   if (item.status === "failed") {
     return [...lines, "Copilot could not finish this change."];
@@ -154,18 +154,18 @@ function PriceDisplay({ product }: { product: PulseProduct }) {
   const pricing = getProductPricing(product);
 
   if (!pricing.isDiscounted) {
-    return <span className="product-price">{pricing.originalPrice}</span>;
+    return <span className="product-price">{pricing.originalPrice}/mo</span>;
   }
 
   return (
-    <span className="product-price sale-price" aria-label={`${pricing.salePrice}, originally ${pricing.originalPrice}`}>
-      <span className="original-price">{pricing.originalPrice}</span>
-      <span className="discounted-price">{pricing.salePrice}</span>
+    <span className="product-price sale-price" aria-label={`${pricing.salePrice} per month, originally ${pricing.originalPrice} per month`}>
+      <span className="original-price">{pricing.originalPrice}/mo</span>
+      <span className="discounted-price">{pricing.salePrice}/mo</span>
     </span>
   );
 }
 
-export function PulseStorefront({ categories, products }: Props) {
+export function PulseStorefront({ categories: _categories, products }: Props) {
   const [activeCategory, setActiveCategory] = useState<ProductCategory>("core");
   const [heroIndex, setHeroIndex] = useState(0);
   const [isHeroPaused, setIsHeroPaused] = useState(false);
@@ -173,7 +173,7 @@ export function PulseStorefront({ categories, products }: Props) {
   const [cartOpen, setCartOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [email, setEmail] = useState("pm@pulse.test");
+  const [email, setEmail] = useState("pm@quorix.test");
   const [password, setPassword] = useState("password123");
   const [user, setUser] = useState<StorefrontUser | null>(null);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
@@ -193,11 +193,9 @@ export function PulseStorefront({ categories, products }: Props) {
   const [copilotDoneMessage, setCopilotDoneMessage] = useState("");
   const [isCopilotLoading, setIsCopilotLoading] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<PulseProduct | null>(null);
+  const [scrollY, setScrollY] = useState(0);
 
-  const visibleProducts = useMemo(
-    () => products.filter((product) => product.category === activeCategory),
-    [activeCategory, products]
-  );
+  const visibleProducts = useMemo(() => products, [products]);
   const searchResults = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     if (!query) return products;
@@ -260,38 +258,6 @@ export function PulseStorefront({ categories, products }: Props) {
     return () => window.clearInterval(timer);
   }, [isCopilotLoading]);
 
-  useLayoutEffect(() => {
-    function updateHeaderTone() {
-      const products = document.querySelector(".products");
-      const header = document.querySelector<HTMLElement>(".site-header");
-      if (!products) return;
-
-      const whiteTop = products.getBoundingClientRect().top;
-      const headerTop = header?.getBoundingClientRect().top ?? 0;
-      header?.style.setProperty("--header-light-height", `${Math.max(0, whiteTop - headerTop)}px`);
-    }
-
-    updateHeaderTone();
-    const animationFrames = [
-      window.requestAnimationFrame(updateHeaderTone),
-      window.requestAnimationFrame(() => window.requestAnimationFrame(updateHeaderTone))
-    ];
-    const timers = [
-      window.setTimeout(updateHeaderTone, 120),
-      window.setTimeout(updateHeaderTone, 480),
-      window.setTimeout(updateHeaderTone, 920)
-    ];
-    window.addEventListener("scroll", updateHeaderTone, { passive: true });
-    window.addEventListener("resize", updateHeaderTone);
-
-    return () => {
-      animationFrames.forEach((frame) => window.cancelAnimationFrame(frame));
-      timers.forEach((timer) => window.clearTimeout(timer));
-      window.removeEventListener("scroll", updateHeaderTone);
-      window.removeEventListener("resize", updateHeaderTone);
-    };
-  }, [heroIndex, canUseCopilot, user, selectedProduct, authOpen, cartOpen, searchOpen, copilotOpen]);
-
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -307,13 +273,35 @@ export function PulseStorefront({ categories, products }: Props) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  function chooseCategory(category: ProductCategory) {
-    setActiveCategory(category);
-    setMessage("");
-    setCopilotResult(null);
-    setSearchOpen(false);
-    setSelectedProduct(null);
-  }
+  useEffect(() => {
+    function handleScroll() {
+      setScrollY(window.scrollY || 0);
+    }
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>(".reveal-on-scroll"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      },
+      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  const heroParallax = Math.min(scrollY * 0.12, 72);
+  const heroCopyParallax = Math.min(scrollY * 0.08, 40);
 
   function openAuth() {
     setAuthOpen(true);
@@ -366,7 +354,7 @@ export function PulseStorefront({ categories, products }: Props) {
     setAuthOpen(false);
     setAuthError("");
     await refreshCart();
-    setMessage("Connexion reussie.");
+    setMessage("Signed in.");
   }
 
   async function handleLogout() {
@@ -374,7 +362,7 @@ export function PulseStorefront({ categories, products }: Props) {
     setUser(null);
     setCartItems([]);
     setCartOpen(false);
-    setMessage("Deconnexion reussie.");
+    setMessage("Signed out.");
   }
 
   async function addToCart(productId: string) {
@@ -388,13 +376,13 @@ export function PulseStorefront({ categories, products }: Props) {
 
     if (!response.ok) {
       openAuth();
-      setMessage(data.error ?? "Login required.");
+      setMessage(data.error ?? "Sign in required.");
       return;
     }
 
     await refreshCart();
     setCartOpen(true);
-    setMessage("Added to cart.");
+    setMessage("Added to your plan.");
   }
 
   async function updateCartQuantity(productId: string, quantity: number) {
@@ -431,12 +419,12 @@ export function PulseStorefront({ categories, products }: Props) {
     }
 
     await refreshCart();
-    setMessage("Removed from cart.");
+    setMessage("Removed from your plan.");
   }
 
   function openCopilotChat() {
     if (!canUseCopilot) {
-      setMessage("Copilot is only available once you're signed in.");
+      setMessage("Copilot is available once you're signed in.");
       return;
     }
 
@@ -541,12 +529,12 @@ export function PulseStorefront({ categories, products }: Props) {
       return;
     }
 
-    const prompt = copilotPrompt.trim() || "Review the attached image and suggest a storefront feature.";
+    const prompt = copilotPrompt.trim() || "Review the attached image and suggest a banking app feature.";
     const pendingId = activeCopilotActionId ?? `pending-${Date.now()}`;
     const pendingResult: CopilotResult = {
       mode: "fallback",
       title: "Copilot is working",
-      recommendation: "Copilot is preparing this storefront change.",
+      recommendation: "Copilot is preparing this banking experience change.",
       items: []
     };
 
@@ -668,40 +656,43 @@ export function PulseStorefront({ categories, products }: Props) {
     return <span className={`tone-word ${className}`}>{text}</span>;
   }
 
-  function HeaderLayer({ tone, decorative = false }: { tone: "light" | "dark"; decorative?: boolean }) {
-    const inertProps = decorative ? { tabIndex: -1 } : {};
-
+  function HeaderLayer() {
     return (
-      <div className={`header-tone-layer header-tone-${tone}`} aria-hidden={decorative ? "true" : undefined}>
+      <div className="header-tone-layer header-tone-light">
+        <a className="brand" href="#" aria-label="Quorix home">
+          <ToneText text="quorix." />
+        </a>
         <nav className="nav-left">
-          <a href="#shop" onClick={() => chooseCategory("core")} {...inertProps}>
-            <ToneText text="SHOP" />
+          <a href="#plans">
+            <ToneText text="PLANS" />
+          </a>
+          <a href="#pricing">
+            <ToneText text="PRICING" />
+          </a>
+          <a href="#security">
+            <ToneText text="SECURITY" />
           </a>
           {canUseCopilot ? (
-            <button className="nav-action copilot-nav-action" type="button" onClick={openCopilotChat} tabIndex={decorative ? -1 : undefined}>
+            <button className="nav-action copilot-nav-action" type="button" onClick={openCopilotChat}>
               <Sparkles size={14} aria-hidden="true" />
               <ToneText text="COPILOT" />
             </button>
           ) : null}
         </nav>
-        <a className="brand" href="#" aria-label="Pulse home" {...inertProps}>
-          <ToneText text="pulse." />
-        </a>
         <nav className="nav-right">
-          <button className="icon-action" type="button" onClick={openSearch} aria-label="Search" tabIndex={decorative ? -1 : undefined}>
+          <button className="icon-action" type="button" onClick={openSearch} aria-label="Search">
             <Search size={18} strokeWidth={2.4} aria-hidden="true" />
           </button>
           <button
             className="icon-action"
             type="button"
             onClick={openAuth}
-            aria-label={user ? "Open profile" : "Sign in"}
-            tabIndex={decorative ? -1 : undefined}
+            aria-label={user ? "Open account" : "Sign in"}
           >
             <User size={18} strokeWidth={2.4} aria-hidden="true" />
           </button>
           {user ? (
-            <button className="icon-action" type="button" aria-label="Sign out" onClick={handleLogout} tabIndex={decorative ? -1 : undefined}>
+            <button className="icon-action" type="button" aria-label="Sign out" onClick={handleLogout}>
               <LogOut size={18} strokeWidth={2.4} aria-hidden="true" />
             </button>
           ) : null}
@@ -709,10 +700,9 @@ export function PulseStorefront({ categories, products }: Props) {
             className="cart-label icon-action"
             type="button"
             onClick={toggleCart}
-            aria-label={`Cart with ${cartCount} items`}
-            tabIndex={decorative ? -1 : undefined}
+            aria-label={`Plan builder with ${cartCount} items`}
           >
-            <ShoppingBag size={18} strokeWidth={2.4} aria-hidden="true" />
+            <CreditCard size={18} strokeWidth={2.4} aria-hidden="true" />
             {cartCount > 0 ? <span className="cart-badge">{cartCount}</span> : null}
           </button>
         </nav>
@@ -722,19 +712,18 @@ export function PulseStorefront({ categories, products }: Props) {
 
   return (
     <>
-      <div className="announcement-banner" role="region" aria-label="Store promotion">
-        10% off Recovery and Zero Sugar
+      <div className="announcement-banner" role="region" aria-label="Banking promotion">
+        New: switch plan anytime, directly from your app
       </div>
       <header className="site-header" aria-label="Primary navigation">
-        <HeaderLayer tone="light" />
-        <HeaderLayer tone="dark" decorative />
+        <HeaderLayer />
       </header>
 
       {searchOpen ? (
         <div className="search-layer" role="presentation">
-          <aside className="search-panel" role="search" aria-label="Product search">
+          <aside className="search-panel" role="search" aria-label="Banking search">
             <div className="panel-heading">
-              <p className="eyebrow">Search</p>
+              <p className="eyebrow">Search plans</p>
               <button className="icon-action" type="button" onClick={() => setSearchOpen(false)} aria-label="Close search">
                 <X size={18} strokeWidth={2.4} aria-hidden="true" />
               </button>
@@ -744,7 +733,7 @@ export function PulseStorefront({ categories, products }: Props) {
               <input
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Search cans"
+                placeholder="Search plans, perks, or features"
                 autoFocus
               />
             </label>
@@ -771,9 +760,9 @@ export function PulseStorefront({ categories, products }: Props) {
           }}
         >
           {user ? (
-            <aside className="auth-panel account-panel" role="dialog" aria-modal="true" aria-label="Profile" onClick={(event) => event.stopPropagation()}>
+            <aside className="auth-panel account-panel" role="dialog" aria-modal="true" aria-label="Account" onClick={(event) => event.stopPropagation()}>
               <div className="panel-heading">
-                <p className="eyebrow">Profile</p>
+                <p className="eyebrow">Account</p>
                 <button
                   className="icon-action"
                   type="button"
@@ -781,15 +770,15 @@ export function PulseStorefront({ categories, products }: Props) {
                     setAuthOpen(false);
                     setAuthError("");
                   }}
-                  aria-label="Close profile"
+                  aria-label="Close account"
                 >
                   <X size={18} strokeWidth={2.4} aria-hidden="true" />
                 </button>
               </div>
-              <h2>{user.name ?? "Pulse account"}</h2>
+              <h2>{user.name ?? "Quorix account"}</h2>
               <p>{user.email}</p>
-              <p>{user.role === "product_manager" ? "Product manager" : "Client"}</p>
-              <p>{cartCount} item{cartCount === 1 ? "" : "s"} in cart</p>
+              <p>{user.role === "product_manager" ? "Product lead" : "Retail client"}</p>
+              <p>{cartCount} item{cartCount === 1 ? "" : "s"} in plan builder</p>
               <button className="button button-dark" type="button" onClick={handleLogout}>
                 Sign out
               </button>
@@ -849,9 +838,9 @@ export function PulseStorefront({ categories, products }: Props) {
 
       {cartOpen ? (
         <div className="cart-layer" role="presentation" onClick={() => setCartOpen(false)}>
-          <aside className="cart-panel" aria-label="Shopping cart" onClick={(event) => event.stopPropagation()}>
+          <aside className="cart-panel" aria-label="Plan builder" onClick={(event) => event.stopPropagation()}>
             <div className="panel-heading">
-              <p className="eyebrow">Cart</p>
+              <p className="eyebrow">Plan builder</p>
               <button className="icon-action" type="button" onClick={() => setCartOpen(false)} aria-label="Close cart">
                 <X size={18} strokeWidth={2.4} aria-hidden="true" />
               </button>
@@ -871,7 +860,7 @@ export function PulseStorefront({ categories, products }: Props) {
                               </>
                             ) : null}
                             <span className={item.product.originalPriceCents && item.product.originalPriceCents !== item.product.priceCents ? "discounted-price" : ""}>
-                              ${(item.product.priceCents / 100).toFixed(2)} each
+                              ${(item.product.priceCents / 100).toFixed(2)}/mo
                             </span>
                           </small>
                         </div>
@@ -903,7 +892,7 @@ export function PulseStorefront({ categories, products }: Props) {
                           className="cart-remove"
                           type="button"
                           onClick={() => removeCartItem(item.product.id)}
-                          aria-label={`Remove ${item.product.name} from cart`}
+                          aria-label={`Remove ${item.product.name} from plan builder`}
                           title="Remove"
                         >
                           <Trash2 size={14} strokeWidth={2.4} aria-hidden="true" />
@@ -913,22 +902,22 @@ export function PulseStorefront({ categories, products }: Props) {
                   </div>
                   <label className="promo-field">
                     <span>Promo code</span>
-                    <input value={promoCode} onChange={(event) => setPromoCode(event.target.value.toUpperCase())} placeholder="PULSE10" />
+                    <input value={promoCode} onChange={(event) => setPromoCode(event.target.value.toUpperCase())} placeholder="QUORIX10" />
                   </label>
                   <div className="cart-total">
-                    <span>Total</span>
+                    <span>Estimated monthly total</span>
                     <strong>${(cartTotal / 100).toFixed(2)}</strong>
                   </div>
                   <button className="cart-pay button button-dark" type="button">
                     <CreditCard size={16} strokeWidth={2.4} aria-hidden="true" />
-                    Pay
+                    Continue
                   </button>
                 </>
               ) : (
-                <p>Your cart is empty.</p>
+                <p>Your plan builder is empty.</p>
               )
             ) : (
-              <p>Sign in to add products and keep your cart.</p>
+              <p>Sign in to save plans and keep your selections.</p>
             )}
           </aside>
         </div>
@@ -945,7 +934,7 @@ export function PulseStorefront({ categories, products }: Props) {
           >
             <div className="panel-heading">
               <p className="eyebrow">{selectedProduct.categoryLabel}</p>
-              <button className="icon-action" type="button" onClick={() => setSelectedProduct(null)} aria-label="Close product details">
+              <button className="icon-action" type="button" onClick={() => setSelectedProduct(null)} aria-label="Close plan details">
                 <X size={18} strokeWidth={2.4} aria-hidden="true" />
               </button>
             </div>
@@ -954,7 +943,7 @@ export function PulseStorefront({ categories, products }: Props) {
                 <Image
                   className="product-detail-image"
                   src={selectedProduct.image}
-                  alt={`${selectedProduct.name} can`}
+                  alt={`${selectedProduct.name} plan illustration`}
                   width={900}
                   height={640}
                   sizes="(max-width: 760px) 70vw, 360px"
@@ -971,28 +960,28 @@ export function PulseStorefront({ categories, products }: Props) {
                 </div>
                 <dl className="product-detail-specs">
                   <div>
-                    <dt>Composition</dt>
+                    <dt>Plan overview</dt>
                     <dd>{selectedProduct.composition}</dd>
                   </div>
                   <div>
-                    <dt>Ingredients</dt>
+                    <dt>Key features</dt>
                     <dd>{selectedProduct.ingredients.join(", ")}</dd>
                   </div>
                   <div>
-                    <dt>Drink window</dt>
+                    <dt>Availability</dt>
                     <dd>{selectedProduct.drinkWindow}</dd>
                   </div>
                   <div>
-                    <dt>Texture</dt>
+                    <dt>Plan type</dt>
                     <dd>{selectedProduct.carbonation}</dd>
                   </div>
                   <div>
-                    <dt>Recommendation</dt>
+                    <dt>Best for</dt>
                     <dd>{selectedProduct.recommendation}</dd>
                   </div>
                 </dl>
                 <button className="button button-dark" type="button" onClick={() => addToCart(selectedProduct.id)}>
-                  Add
+                  Add to plan
                 </button>
               </div>
             </div>
@@ -1004,7 +993,7 @@ export function PulseStorefront({ categories, products }: Props) {
         <aside
           className="copilot-chat"
           role="dialog"
-          aria-label="Copilot feature chat"
+          aria-label="Copilot banking assistant"
           style={{ left: copilotPosition.x, top: copilotPosition.y }}
         >
           <div className="panel-heading copilot-drag-handle" onPointerDown={moveCopilotWindow}>
@@ -1031,14 +1020,14 @@ export function PulseStorefront({ categories, products }: Props) {
             ) : copilotDoneMessage ? (
               <p className="copilot-status-line copilot-status-done">
                 <span className="copilot-new-badge">NEW</span>
-                {copilotDoneMessage} New feature applied.
+                {copilotDoneMessage} New update applied.
               </p>
             ) : null}
           </div>
 
           {copilotHistory.length ? (
             <div className="copilot-history" aria-label="Copilot history">
-              <p className="eyebrow">Recent changes</p>
+              <p className="eyebrow">Recent updates</p>
               {copilotHistory.map((item) => (
                 <article className={`copilot-history-item ${expandedCopilotHistoryId === item.id ? "expanded" : ""}`} key={item.id}>
                   <button className="copilot-history-main" type="button" onClick={() => reuseCopilotHistory(item)}>
@@ -1083,7 +1072,7 @@ export function PulseStorefront({ categories, products }: Props) {
               </p>
             ) : null}
             <label>
-              <span className="copilot-helper">This developer feature is available to signed-in users.</span>
+              <span className="copilot-helper">This product customization assistant is available to signed-in users.</span>
               <textarea
                 value={copilotPrompt}
                 onChange={(event) => {
@@ -1092,7 +1081,7 @@ export function PulseStorefront({ categories, products }: Props) {
                 }}
                 onPaste={handleCopilotPaste}
                 rows={4}
-                placeholder="Example: add a wishlist button. Paste an image here to attach it."
+                placeholder="Example: add spending analytics cards to the dashboard. Paste an image here to attach it."
               />
             </label>
             <div className="copilot-attachments">
@@ -1135,12 +1124,12 @@ export function PulseStorefront({ categories, products }: Props) {
 
       <main>
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-track" style={{ transform: `translateX(-${heroIndex * 100}%)` }}>
+          <div className="hero-track" style={{ transform: `translate3d(-${heroIndex * 100}%, ${heroParallax}px, 0)` }}>
             {heroSlides.map((slide, index) => (
               <Image
                 className="hero-image"
                 src={slide}
-                alt={index === 0 ? "Runner holding a Pulse Glacier Zero can in a desert trail scene" : "Hiker carrying a Pulse can in a mountain meadow scene"}
+                alt={index === 0 ? "Person using mobile banking app in a city" : "Person reviewing account details in daylight"}
                 width={1792}
                 height={1024}
                 sizes="100vw"
@@ -1150,11 +1139,11 @@ export function PulseStorefront({ categories, products }: Props) {
               />
             ))}
           </div>
-          <div className="hero-copy">
-            <h1 id="hero-title">Second wind</h1>
-            <p className="hero-subtitle">Recharge without breaking stride.</p>
-            <a className="button button-light" href="#shop">
-              Shop
+          <div className="hero-copy reveal-on-scroll is-visible" style={{ transform: `translate3d(0, calc(-50% + ${heroCopyParallax}px), 0)` }}>
+            <h1 id="hero-title">Choose the banking plan that fits your life</h1>
+            <p className="hero-subtitle">Simple subscriptions for everyday banking, travel, and premium protection.</p>
+            <a className="button button-light" href="#plans">
+              Explore plans
             </a>
           </div>
           <div className="hero-controls" aria-label="Hero slideshow controls">
@@ -1180,33 +1169,21 @@ export function PulseStorefront({ categories, products }: Props) {
           </div>
         </section>
 
-        <section className="products" id="shop" aria-labelledby="products-title">
-          <div className="section-heading">
-            <p className="eyebrow">Now viewing</p>
-            <h2 id="products-title" className={activeCategory === "core" ? "core-title" : undefined}>{activeDetails.title}</h2>
+        <section className="products" id="plans" aria-labelledby="products-title">
+          <div className="section-heading reveal-on-scroll">
+            <p className="eyebrow">Subscriptions</p>
+            <h2 id="products-title">Choose your subscription</h2>
             <p className="category-summary">{activeDetails.summary}</p>
-            <div className="category-tabs" aria-label="Product categories">
-              {categories.map((category) => (
-                <button
-                  className={category.id === activeCategory ? "active" : ""}
-                  key={category.id}
-                  type="button"
-                  onClick={() => chooseCategory(category.id)}
-                >
-                  {category.label}
-                </button>
-              ))}
-            </div>
           </div>
 
           <div className="product-grid">
-            {visibleProducts.map((product) => (
-              <article className="product-card" key={product.id}>
+            {visibleProducts.map((product, index) => (
+              <article className="product-card reveal-on-scroll" key={product.id} style={{ transitionDelay: `${80 + index * 70}ms` }}>
                 <button className="product-visual" type="button" onClick={() => openProduct(product)} aria-label={`View details for ${product.name}`}>
                   <Image
-                    className="product-can-image"
+                  className="product-plan-image"
                     src={product.image}
-                    alt={`${product.name} can`}
+                    alt={`${product.name} plan illustration`}
                     width={900}
                     height={640}
                     sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw"
@@ -1216,8 +1193,9 @@ export function PulseStorefront({ categories, products }: Props) {
                 <p className="product-kicker">{product.categoryLabel}</p>
                 <h3>{product.name}</h3>
                 <PriceDisplay product={product} />
+                <p className="plan-description">{product.description}</p>
                 <button className="product-add" type="button" onClick={() => addToCart(product.id)}>
-                  Add
+                  Add to plan
                 </button>
               </article>
             ))}
@@ -1227,19 +1205,61 @@ export function PulseStorefront({ categories, products }: Props) {
             {message ? <p>{message}</p> : null}
           </div>
         </section>
+
+        <section className="info-section reveal-on-scroll" id="pricing" aria-labelledby="pricing-title">
+          <div className="info-header">
+            <p className="eyebrow">Pricing</p>
+            <h2 id="pricing-title">Clear monthly pricing, no hidden fees</h2>
+          </div>
+          <div className="info-grid">
+            <article>
+              <h3>Transparent plans</h3>
+              <p>Each plan shows exactly what is included: card access, transfers, travel perks, and support level.</p>
+            </article>
+            <article>
+              <h3>Switch anytime</h3>
+              <p>Upgrade or downgrade instantly from the app. Changes are reflected on your next billing cycle.</p>
+            </article>
+            <article>
+              <h3>No surprise markups</h3>
+              <p>Competitive FX rates, visible limits, and clear monthly cost tracking in one place.</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="info-section reveal-on-scroll" id="security" aria-labelledby="security-title">
+          <div className="info-header">
+            <p className="eyebrow">Security</p>
+            <h2 id="security-title">Built with security-first controls</h2>
+          </div>
+          <div className="info-grid">
+            <article>
+              <h3>Real-time protection</h3>
+              <p>Instant card freeze, suspicious activity alerts, and merchant controls from your dashboard.</p>
+            </article>
+            <article>
+              <h3>Strong authentication</h3>
+              <p>Secure session handling, encrypted credentials, and explicit access checks across account actions.</p>
+            </article>
+            <article>
+              <h3>Travel-safe banking</h3>
+              <p>Location-aware security prompts and fast card recovery support when you are abroad.</p>
+            </article>
+          </div>
+        </section>
       </main>
 
       <footer className="site-footer">
         <div>
           <a className="brand" href="#">
-            pulse.
+            quorix.
           </a>
-          <p>Premium energy for training, work, nights out, and the space between.</p>
+          <p>Modern banking for daily spending, smarter saving, global transfers, and long-term investing.</p>
         </div>
         <div className="footer-links">
-          <a href="#">Stockists</a>
-          <a href="#">Subscriptions</a>
-          <a href="#">Ingredients</a>
+          <a href="#">Pricing</a>
+          <a href="#">Security</a>
+          <a href="#">Help Centre</a>
           <a href="#">Contact</a>
         </div>
       </footer>

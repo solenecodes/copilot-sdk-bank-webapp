@@ -74,7 +74,7 @@ function localRecommendation(input: CopilotRequestInput): CopilotResult {
     return {
       mode: "fallback",
       title: "QA pass",
-      recommendation: "Check category filtering, auth state, and cart persistence before demo.",
+      recommendation: "Check category filtering, auth state, and plan persistence before demo.",
       items: ["Run the product filter tests", "Verify login cookie creation", "Confirm footer and hero remain unchanged"]
     };
   }
@@ -83,8 +83,8 @@ function localRecommendation(input: CopilotRequestInput): CopilotResult {
     return {
       mode: "fallback",
       title: "Copy direction",
-      recommendation: "Keep labels short and sensory, with one clear flavor effect per can.",
-      items: names.length ? names : ["Origin", "Zero", "Recovery"]
+      recommendation: "Keep labels short and benefit-led, with one clear financial outcome per plan.",
+      items: names.length ? names : ["Smart Account", "Virtual Card Plus", "Emergency Vault"]
     };
   }
 
@@ -93,7 +93,7 @@ function localRecommendation(input: CopilotRequestInput): CopilotResult {
       mode: "fallback",
       title: "Feature draft",
       recommendation: summary
-        ? `I would scope this as a focused storefront change: "${summary}". Start with the smallest visible interaction, then wire server persistence only if the feature needs saved state.`
+        ? `I would scope this as a focused banking dashboard change: "${summary}". Start with the smallest visible interaction, then wire server persistence only if the feature needs saved state.`
         : "Describe the feature you want to add, then I can turn it into a scoped implementation plan.",
       items: [
         "Identify the UI surface and the user role that should see it",
@@ -106,8 +106,8 @@ function localRecommendation(input: CopilotRequestInput): CopilotResult {
   return {
     mode: "fallback",
     title: "Merchandising cue",
-    recommendation: "Lead with Recovery in the hero, then let the category tabs behave like a premium editorial catalog.",
-    items: names.length ? names : ["Pulse Origin", "White Volt Zero", "Recovery Mineral"]
+    recommendation: "Lead with Savings in the hero, then let the category tabs feel like a premium financial hub.",
+    items: names.length ? names : ["Smart Account", "Virtual Card Plus", "Emergency Vault"]
   };
 }
 
@@ -144,7 +144,7 @@ export async function runPulseCopilotSkill(input: CopilotRequestInput): Promise<
 
       const response = await session.sendAndWait(
         {
-          prompt: `You are working in the Pulse premium energy drink ecommerce app repository. For this ${input.intent} request${category}, inspect the local project and directly implement the requested storefront change when it is safe and specific enough. Keep the existing premium visual style, avoid unrelated refactors, and preserve tests. If the request is ambiguous or cannot be implemented, explain the blocker briefly instead of only giving a plan.${freeformPrompt}${imageInstruction}`,
+          prompt: `You are working in the Quorix digital banking web app repository. For this ${input.intent} request${category}, inspect the local project and directly implement the requested product experience change when it is safe and specific enough. Keep the existing premium visual style, avoid unrelated refactors, and preserve tests. If the request is ambiguous or cannot be implemented, explain the blocker briefly instead of only giving a plan.${freeformPrompt}${imageInstruction}`,
           attachments: imagePaths.map((filePath) => ({
             type: "file" as const,
             path: filePath,

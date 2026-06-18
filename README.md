@@ -1,6 +1,6 @@
-# Pulse
+# Quorix Bank
 
-Pulse is a fictional premium energy drink storefront built for a Copilot hackathon demo. It includes a polished ecommerce UI, authentication, persistent carts, seeded products, meaningful tests, and a server-side Copilot SDK workflow for signed-in users.
+Quorix Bank is a fictional digital banking web app inspired by modern fintech products. It keeps the original premium visual style while presenting banking plans for spending, cards, savings, and investing. The app includes authentication, persistent user selections, seeded data, tests, and a server-side Copilot SDK workflow for signed-in users.
 
 ## Stack
 
@@ -56,17 +56,17 @@ Then open the local URL printed by Next.js, usually `http://localhost:3000`.
 
 ## Demo Accounts
 
-Product manager account, with Copilot access:
+Product lead account, with Copilot access:
 
 ```text
-pm@pulse.test
+pm@quorix.test
 password123
 ```
 
-Client account, without Copilot access:
+Retail client account:
 
 ```text
-client@pulse.test
+client@quorix.test
 password123
 ```
 
@@ -85,5 +85,5 @@ npm run db:setup
 - Login uses server-side API routes and an HTTP-only session cookie.
 - Persistence is handled by Prisma models for users, sessions, products, cart items, and Copilot actions.
 - The Copilot panel calls `/api/copilot`, which validates the request, checks the session, records Copilot action history, and calls `lib/copilot.ts`.
-- Tests cover product filtering, Zod schemas, password hashing, and Copilot fallback behavior.
+- Tests cover category filtering, Zod schemas, password hashing, and Copilot fallback behavior.
 - Generated folders such as `node_modules`, `.next`, local SQLite databases, and `.env` are intentionally not included. They are recreated during setup.

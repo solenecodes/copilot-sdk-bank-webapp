@@ -3,10 +3,10 @@ import { categoryDiscountPercent, filterProducts, getProductPricing, products } 
 
 describe("product categories", () => {
   it("filters products by active category", () => {
-    expect(filterProducts("core")).toHaveLength(3);
-    expect(filterProducts("zero")).toHaveLength(2);
+    expect(filterProducts("core")).toHaveLength(2);
+    expect(filterProducts("zero")).toHaveLength(1);
     expect(filterProducts("recovery")).toHaveLength(1);
-    expect(filterProducts("limited")).toHaveLength(3);
+    expect(filterProducts("limited")).toHaveLength(1);
   });
 
   it("keeps every product assigned to a visible category", () => {
@@ -17,39 +17,35 @@ describe("product categories", () => {
 
   it("keeps category pricing at the product list values", () => {
     expect(products.map((product) => [product.id, product.priceCents])).toEqual([
-      ["pulse-origin", 475],
-      ["white-volt-zero", 450],
-      ["citrus-drive", 475],
-      ["night-session", 525],
-      ["recovery-mineral", 495],
-      ["cherry-circuit", 475],
-      ["glacier-zero", 450],
-      ["metro-grape", 525],
-      ["matcha-drop", 525]
+      ["standard-plan", 0],
+      ["plus-plan", 399],
+      ["premium-plan", 1099],
+      ["metal-plan", 1899],
+      ["ultra-plan", 4500]
     ]);
   });
 
-  it("applies the category discount to zero sugar and recovery products", () => {
+  it("applies the category discount to travel and protection plans", () => {
     expect(categoryDiscountPercent).toBe(10);
 
     const pricingById = Object.fromEntries(products.map((product) => [product.id, getProductPricing(product)]));
 
-    expect(pricingById["white-volt-zero"]).toMatchObject({
-      originalPriceCents: 450,
-      salePriceCents: 405,
-      originalPrice: "$4.50",
-      salePrice: "$4.05",
+    expect(pricingById["premium-plan"]).toMatchObject({
+      originalPriceCents: 1099,
+      salePriceCents: 989,
+      originalPrice: "$10.99",
+      salePrice: "$9.89",
       isDiscounted: true
     });
-    expect(pricingById["glacier-zero"].salePrice).toBe("$4.05");
-    expect(pricingById["recovery-mineral"]).toMatchObject({
-      originalPriceCents: 495,
-      salePriceCents: 446,
-      originalPrice: "$4.95",
-      salePrice: "$4.46",
+    expect(pricingById["metal-plan"].salePrice).toBe("$17.09");
+    expect(pricingById["metal-plan"]).toMatchObject({
+      originalPriceCents: 1899,
+      salePriceCents: 1709,
+      originalPrice: "$18.99",
+      salePrice: "$17.09",
       isDiscounted: true
     });
-    expect(pricingById["pulse-origin"].isDiscounted).toBe(false);
-    expect(pricingById["night-session"].salePriceCents).toBe(525);
+    expect(pricingById["standard-plan"].isDiscounted).toBe(false);
+    expect(pricingById["ultra-plan"].salePriceCents).toBe(4500);
   });
 });

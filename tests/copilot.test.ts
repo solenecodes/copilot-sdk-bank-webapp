@@ -10,7 +10,7 @@ describe("copilot integration", () => {
 
     process.env.PULSE_COPILOT_FORCE_FALLBACK = original;
     expect(result.mode).toBe("fallback");
-    expect(result.recommendation).toContain("Recovery");
+    expect(result.recommendation).toContain("Savings");
     expect(result.items.length).toBeGreaterThan(0);
   });
 

@@ -1,0 +1,24 @@
+<svg width="900" height="640" viewBox="0 0 900 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="18" y="28" width="864" height="584" rx="46" fill="url(#bg)"/>
+  <rect x="30" y="40" width="840" height="560" rx="38" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
+  <path d="M42 80C196 24 388 24 534 72C668 114 774 106 858 78V326H42V80Z" fill="rgba(255,255,255,0.12)"/>
+  <path d="M56 492C190 464 284 410 388 410C506 410 612 482 858 444V586H56V492Z" fill="rgba(0,0,0,0.18)"/>
+  <path d="M206 206C240 182 292 182 328 204C354 220 374 252 370 282C364 326 328 346 284 342C240 338 204 302 196 266C192 244 196 222 206 206Z" fill="rgba(11,58,96,0.26)"/>
+  <path d="M446 192C502 160 592 160 656 194C716 226 736 292 716 330C694 374 626 398 548 390C468 382 406 344 394 292C386 254 406 214 446 192Z" fill="rgba(11,58,96,0.22)"/>
+  <path d="M706 186C734 164 776 164 804 186C832 208 836 244 816 270C796 296 756 304 724 292C692 280 680 242 706 186Z" fill="rgba(11,58,96,0.22)"/>
+  <rect x="102" y="252" width="120" height="92" rx="14" fill="url(#chip)"/>
+  <path d="M102 286H222M102 318H222M142 252V344M182 252V344" stroke="#887573" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <text x="584" y="166" fill="white" font-size="68" font-family="Arial, Helvetica, sans-serif" font-weight="700">SEED</text>
+  <text x="104" y="466" fill="#F8FAFC" font-size="56" font-family="monospace" letter-spacing="4">6314 8892 7716 2043</text>
+  <text x="106" y="528" fill="rgba(255,255,255,0.85)" font-size="30" font-family="Arial, Helvetica, sans-serif">QUORIX CARD</text>
+  <defs>
+    <linearGradient id="bg" x1="42" y1="42" x2="858" y2="586" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3AA6F7"/>
+      <stop offset="1" stop-color="#123A84"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="102" y1="252" x2="222" y2="344" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F5F5"/>
+      <stop offset="1" stop-color="#D1D5DB"/>
+    </linearGradient>
+  </defs>
+</svg>
