@@ -9,7 +9,7 @@ const databaseUrl = process.env.DATABASE_URL ?? "file:./prisma/dev.db";
 
 function sqlitePathFromUrl(url: string) {
   if (!url.startsWith("file:")) {
-    throw new Error("Pulse local setup expects a SQLite DATABASE_URL starting with file:");
+    throw new Error("Quorix local setup expects a SQLite DATABASE_URL starting with file:");
   }
 
   const rawPath = url.replace(/^file:/, "");
@@ -73,16 +73,17 @@ function ensureLocalSchema() {
   `);
 
   const products = [
-    ["pulse-origin", "Pulse Origin", "core", 475, "blue", "Clean daily energy with a cold electric finish."],
-    ["white-volt-zero", "White Volt Zero", "zero", 450, "red", "Bright zero-sugar energy with a sharper edge."],
-    ["citrus-drive", "Citrus Drive", "core", 475, "green", "Fresh citrus lift for training and long city days."],
-    ["night-session", "Night Session", "limited", 525, "amber", "Limited evening drop with warm spice and focus."],
-    ["recovery-mineral", "Recovery Mineral", "recovery", 495, "mint", "Mineral-led reset for the space after effort."],
-    ["cherry-circuit", "Cherry Circuit", "core", 475, "red", "Deep cherry energy with a crisp dry finish."],
-    ["glacier-zero", "Glacier Zero", "zero", 450, "blue", "Cool zero-sugar refresh with a clean mineral snap."],
-    ["metro-grape", "Metro Grape", "limited", 525, "violet", "Limited grape drop with a polished night profile."],
-    ["matcha-drop", "Matcha Drop", "limited", 525, "green", "Limited matcha drop with a clean green lift."]
+    ["standard-plan", "Seed", "core", 0, "blue", "Start with essential daily banking and instant transfers in one app."],
+    ["plus-plan", "Flow", "core", 399, "red", "Upgrade daily banking with stronger controls and expanded card features."],
+    ["premium-plan", "Horizon", "zero", 1099, "green", "Travel with better limits, stronger insurance cover, and global comfort."],
+    ["metal-plan", "Fortis", "recovery", 1899, "amber", "High-protection plan with elevated limits and priority support."],
+    ["ultra-plan", "Vertex", "limited", 4500, "violet", "Top-tier experience with concierge features and the highest limits."]
   ];
+
+  db.exec(`
+    DELETE FROM "Product"
+    WHERE "id" NOT IN ('standard-plan', 'plus-plan', 'premium-plan', 'metal-plan', 'ultra-plan');
+  `);
 
   for (const [id, name, category, priceCents, accent, description] of products) {
     db.prepare(
@@ -100,8 +101,8 @@ function ensureLocalSchema() {
   }
 
   const users = [
-    ["pm@pulse.test", "Product Manager", "product_manager"],
-    ["client@pulse.test", "Client", "client"]
+    ["pm@quorix.test", "Product Lead", "product_manager"],
+    ["client@quorix.test", "Retail Client", "client"]
   ];
 
   for (const [email, name, role] of users) {

@@ -1,0 +1,23 @@
+<svg width="900" height="640" viewBox="0 0 900 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="18" y="28" width="864" height="584" rx="46" fill="url(#bg)"/>
+  <rect x="30" y="40" width="840" height="560" rx="38" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
+  <path d="M42 86C232 26 416 32 582 88C682 122 778 114 858 92V314H42V86Z" fill="rgba(255,255,255,0.11)"/>
+  <path d="M52 492C202 452 286 420 396 416C510 412 634 476 858 444V586H52V492Z" fill="rgba(0,0,0,0.18)"/>
+  <path d="M198 220C236 188 288 184 336 206C372 224 392 258 386 296C380 338 346 362 298 360C242 358 194 320 186 274C182 252 186 236 198 220Z" fill="rgba(76,5,25,0.24)"/>
+  <path d="M434 194C500 158 602 160 674 202C734 238 748 296 720 338C694 378 626 398 542 392C458 386 390 348 380 296C374 254 390 222 434 194Z" fill="rgba(76,5,25,0.2)"/>
+  <rect x="102" y="252" width="120" height="92" rx="14" fill="url(#chip)"/>
+  <path d="M102 286H222M102 318H222M142 252V344M182 252V344" stroke="#887573" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <text x="586" y="166" fill="white" font-size="68" font-family="Arial, Helvetica, sans-serif" font-weight="700">FLOW</text>
+  <text x="104" y="466" fill="#FFF1F2" font-size="56" font-family="monospace" letter-spacing="4">4590 7712 8856 1934</text>
+  <text x="106" y="528" fill="rgba(255,255,255,0.86)" font-size="30" font-family="Arial, Helvetica, sans-serif">QUORIX CARD</text>
+  <defs>
+    <linearGradient id="bg" x1="42" y1="42" x2="858" y2="586" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F43F5E"/>
+      <stop offset="1" stop-color="#7F1D1D"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="102" y1="252" x2="222" y2="344" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F5F5"/>
+      <stop offset="1" stop-color="#D1D5DB"/>
+    </linearGradient>
+  </defs>
+</svg>

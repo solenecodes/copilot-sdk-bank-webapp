@@ -1,0 +1,50 @@
+<svg width="1792" height="1024" viewBox="0 0 1792 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1792" height="1024" fill="url(#bg)"/>
+  <ellipse cx="260" cy="300" rx="340" ry="220" fill="#93C5FD" fill-opacity="0.42"/>
+  <ellipse cx="1430" cy="820" rx="360" ry="220" fill="#22D3EE" fill-opacity="0.22"/>
+  <g filter="url(#personShadow)">
+    <path d="M1274 870C1238 744 1190 690 1114 642C1046 600 966 584 880 596C786 610 710 662 652 760L640 1024H1338L1274 870Z" fill="url(#coat)"/>
+    <ellipse cx="962" cy="470" rx="170" ry="196" fill="url(#skin)"/>
+    <path d="M810 470C828 370 900 306 998 300C1070 296 1132 330 1166 390C1172 288 1094 212 976 210C848 208 756 302 752 436L810 470Z" fill="url(#hair)"/>
+    <path d="M896 500C930 516 968 520 1006 514" stroke="#A55A39" stroke-width="8" stroke-linecap="round"/>
+    <path d="M890 454C914 442 936 442 958 454" stroke="#6B2F21" stroke-width="7" stroke-linecap="round"/>
+    <path d="M1000 454C1024 442 1046 442 1068 454" stroke="#6B2F21" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="934" cy="462" r="10" fill="#1F2937"/>
+    <circle cx="1044" cy="462" r="10" fill="#1F2937"/>
+  </g>
+  <g filter="url(#glassShadow)">
+    <rect x="220" y="186" width="590" height="520" rx="30" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.38)"/>
+    <text x="270" y="278" fill="#FFFFFF" font-size="62" font-family="Arial, Helvetica, sans-serif" font-weight="700">Quorix Personal</text>
+    <text x="270" y="348" fill="#DBEAFE" font-size="36" font-family="Arial, Helvetica, sans-serif">Balance overview</text>
+    <rect x="270" y="394" width="490" height="16" rx="8" fill="#60A5FA"/>
+    <rect x="270" y="430" width="420" height="14" rx="7" fill="rgba(255,255,255,0.44)"/>
+    <rect x="270" y="460" width="452" height="14" rx="7" fill="rgba(255,255,255,0.3)"/>
+    <rect x="270" y="528" width="490" height="124" rx="22" fill="rgba(255,255,255,0.88)"/>
+    <text x="304" y="584" fill="#111827" font-size="34" font-family="Arial, Helvetica, sans-serif" font-weight="700">Salary incoming</text>
+    <text x="304" y="626" fill="#0F766E" font-size="46" font-family="Arial, Helvetica, sans-serif" font-weight="700">+2 550 €</text>
+  </g>
+  <defs>
+    <linearGradient id="bg" x1="98" y1="22" x2="1690" y2="978" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#0E7490"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="640" y1="596" x2="1322" y2="988" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D1D5DB"/>
+      <stop offset="1" stop-color="#9CA3AF"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="820" y1="292" x2="1066" y2="634" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5B38F"/>
+      <stop offset="1" stop-color="#C47853"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="756" y1="208" x2="1174" y2="484" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8A3C20"/>
+      <stop offset="1" stop-color="#3F1B12"/>
+    </linearGradient>
+    <filter id="personShadow" x="592" y="186" width="794" height="886" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#0C4A6E" flood-opacity="0.45"/>
+    </filter>
+    <filter id="glassShadow" x="188" y="156" width="654" height="580" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#082F49" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+</svg>

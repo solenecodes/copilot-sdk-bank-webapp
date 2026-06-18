@@ -1,0 +1,43 @@
+<svg width="1792" height="1024" viewBox="0 0 1792 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1792" height="1024" fill="url(#bg)"/>
+  <g filter="url(#blur)">
+    <ellipse cx="310" cy="808" rx="360" ry="220" fill="#1D4ED8" fill-opacity="0.28"/>
+    <ellipse cx="1454" cy="196" rx="320" ry="182" fill="#C4B5FD" fill-opacity="0.24"/>
+  </g>
+  <g filter="url(#shadow1)">
+    <rect x="366" y="250" width="552" height="340" rx="34" transform="rotate(-9 366 250)" fill="url(#card1)"/>
+    <rect x="438" y="322" width="56" height="42" rx="8" transform="rotate(-9 438 322)" fill="#FDE68A"/>
+    <text x="470" y="474" transform="rotate(-9 470 474)" fill="#E2E8F0" font-size="62" font-family="Arial, Helvetica, sans-serif" font-weight="700">QUORIX PLUS</text>
+  </g>
+  <g filter="url(#shadow2)">
+    <rect x="834" y="296" width="664" height="410" rx="38" fill="url(#card2)"/>
+    <rect x="888" y="354" width="62" height="44" rx="8" fill="#E9D5FF"/>
+    <text x="888" y="500" fill="#FFFFFF" font-size="78" font-family="Arial, Helvetica, sans-serif" font-weight="700">QUORIX ULTRA</text>
+    <text x="888" y="562" fill="#DDD6FE" font-size="44" font-family="Arial, Helvetica, sans-serif">$45.00 / month</text>
+    <rect x="888" y="606" width="544" height="16" rx="8" fill="#5B21B6"/>
+    <rect x="888" y="642" width="472" height="16" rx="8" fill="#5B21B6"/>
+  </g>
+  <defs>
+    <linearGradient id="bg" x1="86" y1="48" x2="1694" y2="976" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111827"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="card1" x1="642" y1="250" x2="642" y2="590" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="card2" x1="834" y1="296" x2="1498" y2="706" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#4C1D95"/>
+    </linearGradient>
+    <filter id="blur" x="-190" y="-126" width="2110" height="1140" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="74"/>
+    </filter>
+    <filter id="shadow1" x="286" y="168" width="700" height="556" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#020617" flood-opacity="0.54"/>
+    </filter>
+    <filter id="shadow2" x="796" y="266" width="740" height="484" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="26" stdDeviation="18" flood-color="#020617" flood-opacity="0.56"/>
+    </filter>
+  </defs>
+</svg>

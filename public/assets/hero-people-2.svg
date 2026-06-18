@@ -1,0 +1,57 @@
+<svg width="1792" height="1024" viewBox="0 0 1792 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1792" height="1024" fill="url(#bg)"/>
+  <ellipse cx="318" cy="830" rx="360" ry="220" fill="#60A5FA" fill-opacity="0.28"/>
+  <ellipse cx="1470" cy="230" rx="320" ry="190" fill="#C4B5FD" fill-opacity="0.24"/>
+  <g filter="url(#personShadow)">
+    <path d="M540 1024C586 824 694 686 868 628C1004 584 1158 602 1286 690C1388 760 1462 866 1508 1024H540Z" fill="url(#coat)"/>
+    <ellipse cx="1022" cy="452" rx="176" ry="202" fill="url(#skin)"/>
+    <path d="M850 444C850 320 938 238 1054 238C1160 238 1238 306 1246 414C1218 368 1162 336 1088 336C986 336 906 388 850 444Z" fill="url(#hair)"/>
+    <path d="M950 494C990 510 1032 514 1076 508" stroke="#9D5736" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="984" cy="456" r="10" fill="#111827"/>
+    <circle cx="1098" cy="456" r="10" fill="#111827"/>
+    <path d="M944 446C968 434 992 434 1014 446" stroke="#5B2D1F" stroke-width="7" stroke-linecap="round"/>
+    <path d="M1058 446C1082 434 1106 434 1128 446" stroke="#5B2D1F" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="188" y="228" width="640" height="400" rx="32" fill="rgba(17,24,39,0.72)" stroke="rgba(255,255,255,0.26)"/>
+    <text x="246" y="316" fill="#FFFFFF" font-size="58" font-family="Arial, Helvetica, sans-serif" font-weight="700">Quorix Wealth</text>
+    <text x="246" y="372" fill="#D1FAE5" font-size="34" font-family="Arial, Helvetica, sans-serif">Savings and investment growth</text>
+    <rect x="246" y="414" width="532" height="16" rx="8" fill="#34D399"/>
+    <rect x="246" y="450" width="442" height="14" rx="7" fill="rgba(255,255,255,0.44)"/>
+    <rect x="246" y="482" width="468" height="14" rx="7" fill="rgba(255,255,255,0.3)"/>
+    <rect x="246" y="530" width="254" height="60" rx="30" fill="#FFFFFF"/>
+    <text x="296" y="570" fill="#111827" font-size="32" font-family="Arial, Helvetica, sans-serif" font-weight="700">Discover</text>
+  </g>
+  <g filter="url(#miniShadow)">
+    <rect x="1272" y="652" width="360" height="220" rx="26" fill="rgba(255,255,255,0.86)"/>
+    <text x="1310" y="724" fill="#0F172A" font-size="34" font-family="Arial, Helvetica, sans-serif" font-weight="700">Travel fund</text>
+    <text x="1310" y="786" fill="#0F766E" font-size="54" font-family="Arial, Helvetica, sans-serif" font-weight="700">€ 13 260</text>
+  </g>
+  <defs>
+    <linearGradient id="bg" x1="94" y1="30" x2="1696" y2="980" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1F2937"/>
+      <stop offset="1" stop-color="#312E81"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="594" y1="620" x2="1498" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1F2937"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="864" y1="254" x2="1128" y2="648" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2B48E"/>
+      <stop offset="1" stop-color="#BB7450"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="850" y1="238" x2="1250" y2="472" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#33251F"/>
+      <stop offset="1" stop-color="#14100F"/>
+    </linearGradient>
+    <filter id="personShadow" x="484" y="214" width="1080" height="866" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="26" stdDeviation="20" flood-color="#111827" flood-opacity="0.52"/>
+    </filter>
+    <filter id="cardShadow" x="154" y="198" width="708" height="464" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="16" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+    <filter id="miniShadow" x="1244" y="626" width="416" height="276" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#020617" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+</svg>

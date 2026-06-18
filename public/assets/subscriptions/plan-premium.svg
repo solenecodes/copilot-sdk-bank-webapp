@@ -1,0 +1,23 @@
+<svg width="900" height="640" viewBox="0 0 900 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="18" y="28" width="864" height="584" rx="46" fill="url(#bg)"/>
+  <rect x="30" y="40" width="840" height="560" rx="38" stroke="rgba(255,255,255,0.24)" stroke-width="2"/>
+  <path d="M42 82C220 28 416 24 590 92C698 132 784 120 858 92V322H42V82Z" fill="rgba(255,255,255,0.12)"/>
+  <path d="M56 488C220 452 318 424 426 420C540 416 658 478 858 446V586H56V488Z" fill="rgba(0,0,0,0.18)"/>
+  <path d="M202 208C238 182 296 178 346 206C382 226 400 258 394 296C388 342 348 364 300 360C248 356 198 320 192 274C188 252 192 232 202 208Z" fill="rgba(8,57,46,0.24)"/>
+  <path d="M438 190C508 156 612 156 686 202C742 238 754 300 724 338C694 376 624 396 538 390C454 384 384 346 376 294C370 248 388 220 438 190Z" fill="rgba(8,57,46,0.2)"/>
+  <rect x="102" y="252" width="120" height="92" rx="14" fill="url(#chip)"/>
+  <path d="M102 286H222M102 318H222M142 252V344M182 252V344" stroke="#887573" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <text x="506" y="166" fill="white" font-size="68" font-family="Arial, Helvetica, sans-serif" font-weight="700">HORIZON</text>
+  <text x="104" y="466" fill="#ECFDF5" font-size="56" font-family="monospace" letter-spacing="4">5891 4522 7098 4480</text>
+  <text x="106" y="528" fill="rgba(255,255,255,0.86)" font-size="30" font-family="Arial, Helvetica, sans-serif">QUORIX CARD</text>
+  <defs>
+    <linearGradient id="bg" x1="42" y1="42" x2="858" y2="586" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10B981"/>
+      <stop offset="1" stop-color="#064E3B"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="102" y1="252" x2="222" y2="344" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F5F5"/>
+      <stop offset="1" stop-color="#D1D5DB"/>
+    </linearGradient>
+  </defs>
+</svg>

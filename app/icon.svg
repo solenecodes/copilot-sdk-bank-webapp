@@ -1,0 +1,15 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <path d="M256 104C176.47 104 112 168.47 112 248C112 327.53 176.47 392 256 392C296.12 392 332.41 375.6 358.52 349.15L319.09 313.54C303.13 329.62 280.99 339.6 256.5 339.6C207.57 339.6 167.9 299.93 167.9 251C167.9 202.07 207.57 162.4 256.5 162.4C304.86 162.4 344.18 201.14 345.07 249.29L286.24 249.29L286.24 302.38L401.33 302.38L401.33 248C401.33 168.47 336.86 104 257.33 104L256 104Z" fill="white"/>
+  </g>
+  <defs>
+    <linearGradient id="bg" x1="48" y1="24" x2="476" y2="486" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <filter id="shadow" x="88" y="84" width="337.333" height="336" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#020617" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+</svg>

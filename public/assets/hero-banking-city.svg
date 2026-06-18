@@ -1,0 +1,36 @@
+<svg width="1792" height="1024" viewBox="0 0 1792 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1792" height="1024" fill="url(#bg)"/>
+  <g filter="url(#blur)">
+    <ellipse cx="316" cy="244" rx="334" ry="204" fill="#60A5FA" fill-opacity="0.44"/>
+    <ellipse cx="1458" cy="788" rx="418" ry="234" fill="#06B6D4" fill-opacity="0.3"/>
+  </g>
+  <rect x="190" y="160" width="656" height="556" rx="34" fill="rgba(15,23,42,0.7)" stroke="rgba(255,255,255,0.26)"/>
+  <text x="244" y="260" fill="#FFFFFF" font-size="64" font-family="Arial, Helvetica, sans-serif" font-weight="700">Quorix dashboard</text>
+  <rect x="244" y="310" width="548" height="18" rx="9" fill="#3B82F6"/>
+  <rect x="244" y="356" width="394" height="14" rx="7" fill="#334155"/>
+  <rect x="244" y="388" width="472" height="14" rx="7" fill="#334155"/>
+  <rect x="244" y="420" width="328" height="14" rx="7" fill="#334155"/>
+  <rect x="244" y="486" width="548" height="168" rx="24" fill="rgba(255,255,255,0.08)"/>
+  <text x="282" y="548" fill="#E2E8F0" font-size="38" font-family="Arial, Helvetica, sans-serif">Salary</text>
+  <text x="282" y="604" fill="#FFFFFF" font-size="56" font-family="Arial, Helvetica, sans-serif" font-weight="700">+2 550 €</text>
+  <g filter="url(#panelShadow)">
+    <rect x="938" y="210" width="650" height="612" rx="38" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.42)"/>
+    <rect x="984" y="274" width="558" height="314" rx="26" fill="rgba(2,6,23,0.6)"/>
+    <text x="1040" y="360" fill="#FFFFFF" font-size="72" font-family="Arial, Helvetica, sans-serif" font-weight="700">6 012 €</text>
+    <text x="1040" y="412" fill="#BFDBFE" font-size="34" font-family="Arial, Helvetica, sans-serif">Personal account</text>
+    <rect x="984" y="640" width="558" height="120" rx="22" fill="rgba(255,255,255,0.9)"/>
+    <text x="1034" y="708" fill="#111827" font-size="36" font-family="Arial, Helvetica, sans-serif" font-weight="700">Recent transfer · +860 €</text>
+  </g>
+  <defs>
+    <linearGradient id="bg" x1="88" y1="40" x2="1690" y2="980" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#0369A1"/>
+    </linearGradient>
+    <filter id="blur" x="-158" y="-154" width="2034" height="1176" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+    <filter id="panelShadow" x="902" y="174" width="722" height="684" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="18" flood-color="#082F49" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+</svg>
